@@ -944,7 +944,7 @@ function initMap(){
 }
 async function geocode(q){
   try{
-    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pl&addressdetails=1&q='+encodeURIComponent(q));
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pl&addressdetails=1&accept-language=pl&q='+encodeURIComponent(q));
     if(!r.ok)throw 0;const j=await r.json();if(!j.length)return null;const a=j[0].address||{};
     return {lat:+j[0].lat,lng:+j[0].lon,city:a.city||a.town||a.village||'',road:a.road||'',nr:a.house_number||''};
   }catch(e){
